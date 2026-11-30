@@ -44,7 +44,7 @@
                 </div>
                 <div class="searchbar">
                     <p class="headlinetext">Search...</p>
-                    <input data-id="search-input" oninput="searchPokemon()" type="text" id="pokemonName" name="name" placeholder="Name...">
+                    <input data-id="search-input" aria-lable="search pokemon by name" oninput="searchPokemon()" type="text" id="pokemonName" name="name" placeholder="Name...">
                 </div>
             </div>
             <div class="main-content" id="pokemoncards">
@@ -72,11 +72,11 @@
                 <div class="footercircle"></div>
             </div>
             <div class="load-more" id="loadMore">
-                <button data-id="load-more-button" class="load-more-btn" id="loadMoreBtn" onclick="fetchMorePokemon()">catch more Pokemon</button>
+                <button data-id="load-more-button" aria-lable="load more pokemon" class="load-more-btn" id="loadMoreBtn" onclick="fetchMorePokemon()">catch more Pokemon</button>
             </div>
         </div>
     </footer>
-    <dialog data-id="dialog" class="pokemondetailcard-modal" id="modal" onclick="closeOnBackdropClick(event)"></dialog>
+    <dialog data-id="dialog" aria-lable="pokemon details" class="pokemondetailcard-modal" id="modal" onclick="closeOnBackdropClick(event)"></dialog>
     <script src="script.js"></script>
 </body>
 

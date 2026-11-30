@@ -30,6 +30,14 @@
     font-family: 'Baloo 2';
     font-size: 16px;
     font-weight: 700;
+    text-transform: capitalize;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pokemoncard:hover {
+    transform: translateY(-5px);
+    box-shadow: 10px 10px 5px gray;
 }
 
 .pokemoncard-headline {

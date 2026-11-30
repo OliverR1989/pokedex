@@ -1,25 +1,25 @@
 function getPokemonCards(index) {
-    return `<div data-id="card" class="pokemoncard" onclick="openPokemoncard(${index})">
+    return `<button data-id="card" aria-lable="Show details of ${catchedPokemon[index].name}" class="pokemoncard ${catchedPokemon[index].types[0].type.name}" onclick="openPokemoncard(${index})">
                 <div class="pokemoncard-headline">
                     <p class="pokemon-number">#${catchedPokemon[index].id}</p>
                     <p class="pokemon-name">${catchedPokemon[index].name}</p>
                 </div>
-                <div data-id="card-image" class="pokemoncard-img img">
-                    <img src="${catchedPokemon[index].sprites.versions["generation-i"]["red-blue"]["front_default"]}" alt="${catchedPokemon[index].name}">
+                <div class="pokemoncard-img img">
+                    <img data-id="card-image" src="${catchedPokemon[index].sprites.versions["generation-i"]["red-blue"]["front_default"]}" alt="${catchedPokemon[index].name}">
                 </div>
                 <div class="pokemoncard-types"> ${getPokemonTypes(index)}
                 </div>
-            </div>
+            </button>
 `}
 
 function getPokemonDetailCard(index) {
     return `<div class="pokemondetailcard-wrapper">
                     <div class="pokemondetailcard-header">
-                        <button aria-label="close" data-id="close-dialog-button" class="close-pokemoncard-btn" onclick="closePokemoncard()"></button>
+                        <button aria-label="close details" data-id="close-dialog-button" class="close-pokemoncard-btn" onclick="closePokemoncard()"></button>
                     </div>
-                    <div class="pokemondetailcard-main" onclick="playPokemonCry(${index})">
+                    <div class="pokemondetailcard-main" data-id="overlay-pokemon-name" onclick="playPokemonCry(${index})">
                         <img data-id="dialog-image" src="${catchedPokemon[index].sprites["other"]["official-artwork"].front_default}" alt="${catchedPokemon[index].name}">
-                        <div data-id="overlay-pokemon-name" class="pokemondetailcard-headline">
+                        <div class="pokemondetailcard-headline">
                         <p class="pokemon-number">#${catchedPokemon[index].id}</p>
                         <p class="pokemon-name">${catchedPokemon[index].name}</p>
                         </div>
@@ -40,8 +40,8 @@ function getPokemonDetailCard(index) {
                         </div>
                     </div>
                     <div class="pokemondetailcard-navbar">
-                        <button aria-label="previous" data-id="prev-button" class="prev-btn" onclick="previousPokemoncard()"></button>
-                        <button aria-label="next" data-id="next-button" class="next-btn" onclick="nextPokemoncard()"></button>
+                        <button aria-label="previous pokemon" data-id="prev-button" class="prev-btn" onclick="previousPokemoncard()"></button>
+                        <button aria-label="next pokemon" data-id="next-button" class="next-btn" onclick="nextPokemoncard()"></button>
                     </div>
                 </div>
 `}
