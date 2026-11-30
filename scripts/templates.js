@@ -1,5 +1,21 @@
+async function fetchPokemon() {
+    const pokeCurrentLimit = getCurrentLimit();
+    try {
+        const data = await fetchJson(`${pokeAPIURL}?limit=${pokeCurrentLimit}&offset=${pokeAPIOffset}`);
+        const pokemonPromises = createPokemonPromises(data.results);
+        const loadedPokemon = await Promise.all(pokemonPromises);
+        addToCatchedPokemon(loadedPokemon);
+        pokeAPIOffset += pokeCurrentLimit;
+        return true;
+    } catch (error) {
+        pokemonList.innerHTML = `<p class="no-pokemon">Pokémon could not be loaded</p>`;
+        console.error(error);
+        return false;
+    }
+}
+
 function getPokemonCards(index) {
-    return `<button data-id="card" aria-lable="Show details of ${catchedPokemon[index].name}" class="pokemoncard ${catchedPokemon[index].types[0].type.name}" onclick="openPokemoncard(${index})">
+    return `<div role="button" data-id="card" aria-label="Show details of ${catchedPokemon[index].name}" class="pokemoncard ${catchedPokemon[index].types[0].type.name}" onclick="openPokemoncard(${index})">
                 <div class="pokemoncard-headline">
                     <p class="pokemon-number">#${catchedPokemon[index].id}</p>
                     <p class="pokemon-name">${catchedPokemon[index].name}</p>
@@ -9,15 +25,15 @@ function getPokemonCards(index) {
                 </div>
                 <div class="pokemoncard-types"> ${getPokemonTypes(index)}
                 </div>
-            </button>
+            </div>
 `}
 
 function getPokemonDetailCard(index) {
-    return `<div class="pokemondetailcard-wrapper">
+    return `<div data-id="overlay-pokemon-name" class="pokemondetailcard-wrapper">
                     <div class="pokemondetailcard-header">
                         <button aria-label="close details" data-id="close-dialog-button" class="close-pokemoncard-btn" onclick="closePokemoncard()"></button>
                     </div>
-                    <div class="pokemondetailcard-main" data-id="overlay-pokemon-name" onclick="playPokemonCry(${index})">
+                    <div class="pokemondetailcard-main" onclick="playPokemonCry(${index})">
                         <img data-id="dialog-image" src="${catchedPokemon[index].sprites["other"]["official-artwork"].front_default}" alt="${catchedPokemon[index].name}">
                         <div class="pokemondetailcard-headline">
                         <p class="pokemon-number">#${catchedPokemon[index].id}</p>
@@ -34,8 +50,8 @@ function getPokemonDetailCard(index) {
                                 ${getPokemonStats(index)}
                             </div>
                             <div class="pokemondetailcard-height-weight">
-                                <p class="pokemon-height">height: ${catchedPokemon[index].height/10} m</p>
-                                <p class="pokemon-weight">weight: ${catchedPokemon[index].weight/10} kg</p>
+                                <p class="pokemon-height">height: ${catchedPokemon[index].height / 10} m</p>
+                                <p class="pokemon-weight">weight: ${catchedPokemon[index].weight / 10} kg</p>
                             </div>
                         </div>
                     </div>
@@ -66,7 +82,7 @@ function getPokemonAbilities(index) {
 
 function getPokemonStats(index) {
     let pokemonStats = "";
-    
+
     for (let statIndex = 0; statIndex < catchedPokemon[index].stats.length; statIndex++) {
         const stat = catchedPokemon[index].stats[statIndex];
         pokemonStats += `<div class="pokemon-stats">
@@ -78,4 +94,19 @@ function getPokemonStats(index) {
                         </div>`;
     }
     return pokemonStats;
+}
+
+function renderFoundPokemon(pokemonResult) {
+    let foundPokemon = "";
+
+    for (let index = 0; index < catchedPokemon.length; index++) {
+        if (catchedPokemon[index].name.includes(pokemonResult)) {
+            foundPokemon += getPokemonCards(index);
+        }
+    }
+    if (foundPokemon === "") {
+        pokemonList.innerHTML = `<p data-id="not-found" class="no-pokemon">No Pokemon found</p>`;
+    } else {
+        pokemonList.innerHTML = foundPokemon;
+    }
 }

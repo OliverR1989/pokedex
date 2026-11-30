@@ -9,8 +9,7 @@
 
     overflow-y: auto;
     background-color: rgb(244, 242, 232);
-    border-bottom-left-radius: 36px;
-    border-bottom-right-radius: 36px;
+    border-radius: 36px;
 }
 
 .pokemoncard {

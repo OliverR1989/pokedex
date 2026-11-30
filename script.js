@@ -6,26 +6,10 @@ const pokemonList = document.getElementById("pokemoncards");
 let catchedPokemon = [];
 let currentPokemonIndex = 0;
 
-async function fetchPokemon() {
-    const pokeCurrentLimit = getCurrentLimit();
-    try {
-        const data = await fetchJson(`${pokeAPIURL}?limit=${pokeCurrentLimit}&offset=${pokeAPIOffset}`);
-        const pokemonPromises = createPokemonPromises(data.results);
-        const loadedPokemon = await Promise.all(pokemonPromises);
-        addToCatchedPokemon(loadedPokemon);
-        pokeAPIOffset += pokeCurrentLimit;
-        return true;
-    } catch (error) {
-        pokemonList.innerHTML = `<p class="no-pokemon">Pokémon could not be loaded</p>`;
-        console.error(error);
-        return false;
-    }
-}
-
 async function fetchJson(url) {
     const response = await fetch(url);
     if (!response.ok) {
-        throw new Error("Server-Fehler:" + response.status);
+        throw new Error("Server error:" + response.status);
     }
     const data = await response.json();
     return data;
@@ -83,7 +67,7 @@ function playPokemonCry(index) {
 }
 
 function updateCatchedPokemon() {
-    document.getElementById("catchedPokemonResult").innerHTML = catchedPokemon.length + " catched";
+    document.getElementById("catchedPokemonResult").innerHTML = catchedPokemon.length + " caught";
     if (pokeAPIOffset >= pokeMaxLimit) {
         document.getElementById("loadMore").classList.add("load-more-hidden");
     }
@@ -131,21 +115,6 @@ function searchPokemon() {
     }
     document.getElementById("loadMore").classList.add("load-more-hidden");
     renderFoundPokemon(pokemonResult);
-}
-
-function renderFoundPokemon(pokemonResult) {
-    let foundPokemon = "";
-
-    for (let index = 0; index < catchedPokemon.length; index++) {
-        if (catchedPokemon[index].name.includes(pokemonResult)) {
-            foundPokemon += getPokemonCards(index);
-        }
-    }
-    if (foundPokemon === "") {
-        pokemonList.innerHTML = `<p data-id="not-found" class="no-pokemon">No Pokemon found</p>`;
-    } else {
-        pokemonList.innerHTML = foundPokemon;
-    }
 }
 
 function showLoader() {
