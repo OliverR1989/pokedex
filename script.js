@@ -12,11 +12,11 @@ async function fetchPokemon() {
         const data = await fetchJson(`${pokeAPIURL}?limit=${pokeCurrentLimit}&offset=${pokeAPIOffset}`);
         const pokemonPromises = createPokemonPromises(data.results);
         const loadedPokemon = await Promise.all(pokemonPromises);
-        addTocaughtPokemon(loadedPokemon);
+        addToCaughtPokemon(loadedPokemon);
         pokeAPIOffset += pokeCurrentLimit;
         return true;
     } catch (error) {
-        pokemonList.innerHTML = `<p class="no-pokemon">Pokémon could not be loaded</p>`;
+        pokemonList.innerHTML = `<li class="no-pokemon">Pokémon could not be loaded</li>`;
         console.error(error);
         return false;
     }
@@ -40,7 +40,7 @@ function renderFoundPokemon(pokemonResult) {
         }
     }
     if (foundPokemon === "") {
-        pokemonList.innerHTML = `<p data-id="not-found" class="no-pokemon">No Pokemon found</p>`;
+        pokemonList.innerHTML = `<li data-id="not-found" class="no-pokemon">No Pokemon found</li>`;
     } else {
         pokemonList.innerHTML = foundPokemon;
     }
@@ -55,7 +55,7 @@ function createPokemonPromises(results) {
     return pokemonPromises;
 }
 
-function addTocaughtPokemon(newPokemon) {
+function addToCaughtPokemon(newPokemon) {
     for (let index = 0; index < newPokemon.length; index++) {
         caughtPokemon.push(newPokemon[index]);
     }
@@ -88,7 +88,7 @@ async function fetchMorePokemon() {
         return;
     }
     renderPokemonList();
-    updatecaughtPokemon();
+    updateCaughtPokemon();
 }
 
 function playPokemonCry(index) {
@@ -97,7 +97,7 @@ function playPokemonCry(index) {
     pokemonCries.play();
 }
 
-function updatecaughtPokemon() {
+function updateCaughtPokemon() {
     document.getElementById("caughtPokemonResult").innerHTML = caughtPokemon.length + " caught";
     if (pokeAPIOffset >= pokeMaxLimit) {
         document.getElementById("loadMore").classList.add("load-more-hidden");
@@ -136,14 +136,7 @@ function previousPokemoncard() {
 }
 
 function searchPokemon() {
-    const pokemonValue = document.getElementById("pokemonName").value;
-    const pokemonResult = pokemonValue.toLowerCase().trim();
-    if (pokemonResult.length < 3) {
-        document.getElementById("loadMore").classList.remove("load-more-hidden");
-        updatecaughtPokemon();
-        renderPokemonList();
-        return;
-    }
+    const pokemonResult = getSearchTerm();
     document.getElementById("loadMore").classList.add("load-more-hidden");
     renderFoundPokemon(pokemonResult);
 }
@@ -158,6 +151,22 @@ function hideLoader() {
     document.getElementById("loadMoreBtn").disabled = false;
 }
 
+function getSearchTerm() {
+    const pokemonValue = document.getElementById("pokemonName").value;
+    const pokemonResult = pokemonValue.toLowerCase().trim();
+    return pokemonResult;
+}
+
+function checkSearchInput() {
+    const pokemonResult = getSearchTerm();
+    document.getElementById("search-button").disabled = pokemonResult.length < 3;
+    if (pokemonResult.length < 3) {
+        document.getElementById("loadMore").classList.remove("load-more-hidden");
+        updateCaughtPokemon();
+        renderPokemonList();
+    }
+}
+
 async function init() {
     showLoader();
     const loaded = await fetchPokemon();
@@ -166,5 +175,5 @@ async function init() {
         return;
     }
     renderPokemonList();
-    updatecaughtPokemon();
+    updateCaughtPokemon();
 }

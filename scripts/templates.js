@@ -1,15 +1,17 @@
 function getPokemonCard(index) {
-    return `<button data-id="card" aria-label="Show details of ${caughtPokemon[index].name}" class="pokemoncard ${caughtPokemon[index].types[0].type.name}" onclick="openPokemoncard(${index})">
-                <div class="pokemoncard-headline">
-                    <p class="pokemon-number">#${caughtPokemon[index].id}</p>
-                    <p class="pokemon-name">${caughtPokemon[index].name}</p>
-                </div>
-                <div class="pokemoncard-img img">
-                    <img data-id="card-image" src="${caughtPokemon[index].sprites.versions["generation-i"]["red-blue"]["front_default"]}" alt="${caughtPokemon[index].name}">
-                </div>
-                <div class="pokemoncard-types"> ${getPokemonTypes(index)}
-                </div>
-            </button>
+    return `<li>
+                <button data-id="card" aria-label="Show details of ${caughtPokemon[index].name}" class="pokemoncard ${caughtPokemon[index].types[0].type.name}" onclick="openPokemoncard(${index})">
+                    <div class="pokemoncard-headline">
+                        <p class="pokemon-number">#${caughtPokemon[index].id}</p>
+                        <p class="pokemon-name">${caughtPokemon[index].name}</p>
+                    </div>
+                    <div class="pokemoncard-img img">
+                        <img data-id="card-image" src="${caughtPokemon[index].sprites.versions["generation-i"]["red-blue"]["front_default"]}" alt="${caughtPokemon[index].name}">
+                    </div>
+                    <div class="pokemoncard-types"> ${getPokemonTypes(index)}
+                    </div>
+                </button>
+            </li>
 `}
 
 function getPokemonDetailCard(index) {
