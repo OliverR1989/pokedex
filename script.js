@@ -3,8 +3,24 @@ const pokeMaxLimit = 151;
 const pokeAPILimit = 40;
 let pokeAPIOffset = 0;
 const pokemonList = document.getElementById("pokemoncards");
-let catchedPokemon = [];
+let caughtPokemon = [];
 let currentPokemonIndex = 0;
+
+async function fetchPokemon() {
+    const pokeCurrentLimit = getCurrentLimit();
+    try {
+        const data = await fetchJson(`${pokeAPIURL}?limit=${pokeCurrentLimit}&offset=${pokeAPIOffset}`);
+        const pokemonPromises = createPokemonPromises(data.results);
+        const loadedPokemon = await Promise.all(pokemonPromises);
+        addTocaughtPokemon(loadedPokemon);
+        pokeAPIOffset += pokeCurrentLimit;
+        return true;
+    } catch (error) {
+        pokemonList.innerHTML = `<p class="no-pokemon">Pokémon could not be loaded</p>`;
+        console.error(error);
+        return false;
+    }
+}
 
 async function fetchJson(url) {
     const response = await fetch(url);
@@ -13,6 +29,21 @@ async function fetchJson(url) {
     }
     const data = await response.json();
     return data;
+}
+
+function renderFoundPokemon(pokemonResult) {
+    let foundPokemon = "";
+
+    for (let index = 0; index < caughtPokemon.length; index++) {
+        if (caughtPokemon[index].name.includes(pokemonResult)) {
+            foundPokemon += getPokemonCard(index);
+        }
+    }
+    if (foundPokemon === "") {
+        pokemonList.innerHTML = `<p data-id="not-found" class="no-pokemon">No Pokemon found</p>`;
+    } else {
+        pokemonList.innerHTML = foundPokemon;
+    }
 }
 
 function createPokemonPromises(results) {
@@ -24,9 +55,9 @@ function createPokemonPromises(results) {
     return pokemonPromises;
 }
 
-function addToCatchedPokemon(newPokemon) {
+function addTocaughtPokemon(newPokemon) {
     for (let index = 0; index < newPokemon.length; index++) {
-        catchedPokemon.push(newPokemon[index]);
+        caughtPokemon.push(newPokemon[index]);
     }
 }
 
@@ -44,8 +75,8 @@ function getStatPercent(baseStat) {
 
 function renderPokemonList() {
     pokemonList.innerHTML = "";
-    for (let index = 0; index < catchedPokemon.length; index++) {
-        pokemonList.innerHTML += getPokemonCards(index);
+    for (let index = 0; index < caughtPokemon.length; index++) {
+        pokemonList.innerHTML += getPokemonCard(index);
     }
 }
 
@@ -57,17 +88,17 @@ async function fetchMorePokemon() {
         return;
     }
     renderPokemonList();
-    updateCatchedPokemon();
+    updatecaughtPokemon();
 }
 
 function playPokemonCry(index) {
-    const pokemonCries = new Audio(catchedPokemon[index].cries.legacy);
+    const pokemonCries = new Audio(caughtPokemon[index].cries.legacy);
     pokemonCries.volume = 0.1;
     pokemonCries.play();
 }
 
-function updateCatchedPokemon() {
-    document.getElementById("catchedPokemonResult").innerHTML = catchedPokemon.length + " caught";
+function updatecaughtPokemon() {
+    document.getElementById("caughtPokemonResult").innerHTML = caughtPokemon.length + " caught";
     if (pokeAPIOffset >= pokeMaxLimit) {
         document.getElementById("loadMore").classList.add("load-more-hidden");
     }
@@ -95,12 +126,12 @@ function closeOnBackdropClick(event) {
 }
 
 function nextPokemoncard() {
-    currentPokemonIndex = (currentPokemonIndex + 1) % catchedPokemon.length;
+    currentPokemonIndex = (currentPokemonIndex + 1) % caughtPokemon.length;
     openPokemoncard(currentPokemonIndex);
 }
 
 function previousPokemoncard() {
-    currentPokemonIndex = (currentPokemonIndex - 1 + catchedPokemon.length) % catchedPokemon.length;
+    currentPokemonIndex = (currentPokemonIndex - 1 + caughtPokemon.length) % caughtPokemon.length;
     openPokemoncard(currentPokemonIndex);
 }
 
@@ -109,7 +140,7 @@ function searchPokemon() {
     const pokemonResult = pokemonValue.toLowerCase().trim();
     if (pokemonResult.length < 3) {
         document.getElementById("loadMore").classList.remove("load-more-hidden");
-        updateCatchedPokemon();
+        updatecaughtPokemon();
         renderPokemonList();
         return;
     }
@@ -135,5 +166,5 @@ async function init() {
         return;
     }
     renderPokemonList();
-    updateCatchedPokemon();
+    updatecaughtPokemon();
 }

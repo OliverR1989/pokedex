@@ -6,7 +6,7 @@
 
 header {
     width: 100%;
-    height: 200px;
+    height: auto;
 
     display: flex;
     flex-direction: column;
@@ -118,9 +118,13 @@ header {
     border-radius: 50px;
 }
 
+body {
+    height: 100vh;
+}
+
 main {
     width: 100%;
-    height: calc(100vh - 350px);
+    flex: 1;
 
     display: flex;
     align-items: center;
@@ -145,6 +149,8 @@ main {
 
 .nav-bar {
     width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
     height: auto;
     display: flex;
     flex-direction: column;
@@ -298,6 +304,37 @@ footer {
 }
 
 .load-more-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.load-more-hidden {
+    display: none;
+}
+
+.search-btn {
+    width: 100px;
+    height: 32px;
+
+    text-align: center;
+
+    background-color: #6E1506;
+    border: transparent;
+    border-radius: 50px;
+    color: white;
+    font-size: 24px;
+    font-family: 'Baloo 2';
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.search-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
