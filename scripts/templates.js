@@ -87,6 +87,6 @@ function getLoadErrorTemplate() {
 }
 
 function getNotFoundTemplate() {
-    return `<li data-id="not-found" class="no-pokemon">No Pokemon found</li>`;
+    return `<li data-id="not-found" class="no-pokemon">No Pokémon found</li>`;
 }
 
