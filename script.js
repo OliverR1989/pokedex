@@ -16,7 +16,7 @@ async function fetchPokemon() {
         pokeAPIOffset += pokeCurrentLimit;
         return true;
     } catch (error) {
-        pokemonList.innerHTML = `<li class="no-pokemon">Pokémon could not be loaded</li>`;
+        pokemonList.innerHTML = getLoadErrorTemplate();
         console.error(error);
         return false;
     }
@@ -40,7 +40,7 @@ function renderFoundPokemon(pokemonResult) {
         }
     }
     if (foundPokemon === "") {
-        pokemonList.innerHTML = `<li data-id="not-found" class="no-pokemon">No Pokemon found</li>`;
+        pokemonList.innerHTML = getNotFoundTemplate();
     } else {
         pokemonList.innerHTML = foundPokemon;
     }

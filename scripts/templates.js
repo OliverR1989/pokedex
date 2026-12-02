@@ -1,15 +1,15 @@
 function getPokemonCard(index) {
     return `<li>
                 <button data-id="card" aria-label="Show details of ${caughtPokemon[index].name}" class="pokemoncard ${caughtPokemon[index].types[0].type.name}" onclick="openPokemoncard(${index})">
-                    <div class="pokemoncard-headline">
-                        <p class="pokemon-number">#${caughtPokemon[index].id}</p>
-                        <p class="pokemon-name">${caughtPokemon[index].name}</p>
-                    </div>
-                    <div class="pokemoncard-img img">
+                    <span class="pokemoncard-headline">
+                        <span class="pokemon-number">#${caughtPokemon[index].id}</span>
+                        <span class="pokemon-name">${caughtPokemon[index].name}</span>
+                    </span>
+                    <span class="pokemoncard-img img">
                         <img data-id="card-image" src="${caughtPokemon[index].sprites.versions["generation-i"]["red-blue"]["front_default"]}" alt="${caughtPokemon[index].name}">
-                    </div>
-                    <div class="pokemoncard-types"> ${getPokemonTypes(index)}
-                    </div>
+                    </span>
+                    <span class="pokemoncard-types"> ${getPokemonTypes(index)}
+                    </span>
                 </button>
             </li>
 `}
@@ -52,7 +52,7 @@ function getPokemonTypes(index) {
     let pokemonTypes = "";
 
     for (let typeIndex = 0; typeIndex < caughtPokemon[index].types.length; typeIndex++) {
-        pokemonTypes += `<p class="type ${caughtPokemon[index].types[typeIndex].type.name}">${caughtPokemon[index].types[typeIndex].type.name}</p>`;
+        pokemonTypes += `<span class="type ${caughtPokemon[index].types[typeIndex].type.name}">${caughtPokemon[index].types[typeIndex].type.name}</span>`;
     }
     return pokemonTypes;
 }
@@ -80,5 +80,13 @@ function getPokemonStats(index) {
                         </div>`;
     }
     return pokemonStats;
+}
+
+function getLoadErrorTemplate() {
+    return `<li class="no-pokemon">Pokémon could not be loaded</li>`;
+}
+
+function getNotFoundTemplate() {
+    return `<li data-id="not-found" class="no-pokemon">No Pokemon found</li>`;
 }
 

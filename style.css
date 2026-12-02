@@ -141,7 +141,7 @@ main {
     max-width: 1440px;
     width: calc(100% - 10px);
     min-height: 0;
-    flex:1;
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -315,15 +315,16 @@ footer {
 
 .search-btn {
     width: 100px;
-    height: 32px;
+    height: auto;
 
     text-align: center;
+    padding-right: 15px;
 
     background-color: #6E1506;
     border: transparent;
     border-radius: 50px;
     color: white;
-    font-size: 24px;
+    font-size: 16px;
     font-family: 'Baloo 2';
     font-weight: 700;
     cursor: pointer;
