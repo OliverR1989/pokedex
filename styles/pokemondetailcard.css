@@ -1,7 +1,7 @@
 .pokemondetailcard-modal {
     width: 90%;
     max-width: 450px;
-    max-height: min(600px, 90vh);
+    max-height: min(650px, 90vh);
     overflow-y: auto;
     margin: auto;
 

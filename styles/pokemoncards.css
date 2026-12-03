@@ -62,10 +62,6 @@
     cursor: pointer;
 }
 
-.pokemon-img {
-    width: 80px;
-}
-
 .no-pokemon {
     grid-column: 1 / -1;
     font-family: 'Baloo 2';
