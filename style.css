@@ -314,11 +314,8 @@ footer {
 }
 
 .search-btn {
-    width: 100px;
-    height: auto;
-
-    text-align: center;
     padding-right: 15px;
+    padding-left: 15px;
 
     background-color: #6E1506;
     border: transparent;

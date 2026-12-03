@@ -5,7 +5,7 @@ function getPokemonCard(index) {
                         <span class="pokemon-number">#${caughtPokemon[index].id}</span>
                         <span class="pokemon-name">${caughtPokemon[index].name}</span>
                     </span>
-                    <span class="pokemoncard-img img">
+                    <span class="pokemoncard-img">
                         <img data-id="card-image" src="${caughtPokemon[index].sprites.versions["generation-i"]["red-blue"]["front_default"]}" alt="${caughtPokemon[index].name}">
                     </span>
                     <span class="pokemoncard-types"> ${getPokemonTypes(index)}
