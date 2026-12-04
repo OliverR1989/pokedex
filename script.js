@@ -10,9 +10,7 @@ async function fetchPokemon() {
     try {
         const data = await fetchJson(`${pokeAPIURL}?limit=${pokeAPILimit}&offset=${pokeAPIOffset}`);
         hasMorePokemon = data.next !== null;
-        const pokemonPromises = createPokemonPromises(data.results);
-        const loadedPokemon = await Promise.all(pokemonPromises);
-        addToCaughtPokemon(loadedPokemon);
+        await loadPokemonDetails(data.results);
         pokeAPIOffset += pokeAPILimit;
         return true;
     } catch (error) {
@@ -46,18 +44,15 @@ function renderFoundPokemon(pokemonResult) {
     }
 }
 
-function createPokemonPromises(results) {
-    const pokemonPromises = [];
-
+async function loadPokemonDetails(results) {
     for (let index = 0; index < results.length; index++) {
-        pokemonPromises.push(fetchJson(results[index].url));
-    }
-    return pokemonPromises;
-}
-
-function addToCaughtPokemon(newPokemon) {
-    for (let index = 0; index < newPokemon.length; index++) {
-        caughtPokemon.push(newPokemon[index]);
+        try {
+            const pokemon = await fetchJson(results[index].url);
+            caughtPokemon.push(pokemon);
+        }
+        catch (error) {
+            console.error(error);
+        }
     }
 }
 
