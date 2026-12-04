@@ -4,7 +4,7 @@
     min-height: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 1fr));
-    gap: 8px;
+    gap: 15px;
     padding: 20px;
 
     overflow-y: auto;
@@ -60,6 +60,11 @@
     justify-content: center;
 
     cursor: pointer;
+}
+
+.pokemoncard-img img {
+    width: 80px;
+    height: 80px;
 }
 
 .no-pokemon {

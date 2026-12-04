@@ -1,19 +1,19 @@
 const pokeAPIURL = "https://pokeapi.co/api/v2/pokemon";
-const pokeMaxLimit = 151;
 const pokeAPILimit = 40;
+let hasMorePokemon = true;
 let pokeAPIOffset = 0;
 const pokemonList = document.getElementById("pokemoncards");
 let caughtPokemon = [];
 let currentPokemonIndex = 0;
 
 async function fetchPokemon() {
-    const pokeCurrentLimit = getCurrentLimit();
     try {
-        const data = await fetchJson(`${pokeAPIURL}?limit=${pokeCurrentLimit}&offset=${pokeAPIOffset}`);
+        const data = await fetchJson(`${pokeAPIURL}?limit=${pokeAPILimit}&offset=${pokeAPIOffset}`);
+        hasMorePokemon = data.next !== null;
         const pokemonPromises = createPokemonPromises(data.results);
         const loadedPokemon = await Promise.all(pokemonPromises);
         addToCaughtPokemon(loadedPokemon);
-        pokeAPIOffset += pokeCurrentLimit;
+        pokeAPIOffset += pokeAPILimit;
         return true;
     } catch (error) {
         pokemonList.innerHTML = getLoadErrorTemplate();
@@ -61,14 +61,6 @@ function addToCaughtPokemon(newPokemon) {
     }
 }
 
-function getCurrentLimit() {
-    let pokeCurrentLimit = pokeMaxLimit - pokeAPIOffset;
-    if (pokeAPILimit <= pokeCurrentLimit) {
-        pokeCurrentLimit = pokeAPILimit;
-    }
-    return pokeCurrentLimit;
-}
-
 function getStatPercent(baseStat) {
     return Math.min(baseStat / 150 * 100, 100);
 }
@@ -99,7 +91,7 @@ function playPokemonCry(index) {
 
 function updateCaughtPokemon() {
     document.getElementById("caughtPokemonResult").innerHTML = caughtPokemon.length + " caught";
-    if (pokeAPIOffset >= pokeMaxLimit) {
+    if (hasMorePokemon !== true) {
         document.getElementById("loadMore").classList.add("load-more-hidden");
     }
 }
@@ -128,11 +120,13 @@ function closeOnBackdropClick(event) {
 function nextPokemoncard() {
     currentPokemonIndex = (currentPokemonIndex + 1) % caughtPokemon.length;
     openPokemoncard(currentPokemonIndex);
+    document.getElementById("next-button").focus();
 }
 
 function previousPokemoncard() {
     currentPokemonIndex = (currentPokemonIndex - 1 + caughtPokemon.length) % caughtPokemon.length;
     openPokemoncard(currentPokemonIndex);
+    document.getElementById("prev-button").focus();
 }
 
 function searchPokemon() {

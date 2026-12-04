@@ -6,7 +6,7 @@ function getPokemonCard(index) {
                         <span class="pokemon-name">${caughtPokemon[index].name}</span>
                     </span>
                     <span class="pokemoncard-img">
-                        <img data-id="card-image" src="${caughtPokemon[index].sprites.versions["generation-i"]["red-blue"]["front_default"]}" alt="${caughtPokemon[index].name}">
+                        <img data-id="card-image" src="${caughtPokemon[index].sprites["other"]["official-artwork"].front_default}" alt="${caughtPokemon[index].name}">
                     </span>
                     <span class="pokemoncard-types"> ${getPokemonTypes(index)}
                     </span>
@@ -19,8 +19,9 @@ function getPokemonDetailCard(index) {
                     <div class="pokemondetailcard-header">
                         <button aria-label="close details" data-id="close-dialog-button" class="close-pokemoncard-btn" onclick="closePokemoncard()"></button>
                     </div>
-                    <div class="pokemondetailcard-main" onclick="playPokemonCry(${index})">
+                    <div class="pokemondetailcard-main">
                         <img data-id="dialog-image" src="${caughtPokemon[index].sprites["other"]["official-artwork"].front_default}" alt="${caughtPokemon[index].name}">
+                        <button class="pokemon-cry-btn" data-id="pokemon-cry" onclick="playPokemonCry(${index})">Play Sound</button>
                         <div class="pokemondetailcard-headline">
                         <p class="pokemon-number">#${caughtPokemon[index].id}</p>
                         <p class="pokemon-name">${caughtPokemon[index].name}</p>
@@ -42,8 +43,8 @@ function getPokemonDetailCard(index) {
                         </div>
                     </div>
                     <div class="pokemondetailcard-navbar">
-                        <button aria-label="previous pokemon" data-id="prev-button" class="prev-btn" onclick="previousPokemoncard()"></button>
-                        <button aria-label="next pokemon" data-id="next-button" class="next-btn" onclick="nextPokemoncard()"></button>
+                        <button id="prev-button" aria-label="previous pokemon" data-id="prev-button" class="prev-btn" onclick="previousPokemoncard()"></button>
+                        <button id="next-button" aria-label="next pokemon" data-id="next-button" class="next-btn" onclick="nextPokemoncard()"></button>
                     </div>
                 </div>
 `}
