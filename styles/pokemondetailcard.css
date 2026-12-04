@@ -48,8 +48,8 @@
 }
 
 .pokemondetailcard-main img {
-    width: 140px;
-    height: 140px;
+    width: 160px;
+    height: 160px;
 }
 
 .pokemondetailcard-headline {
@@ -200,7 +200,7 @@
     border-radius: 30px;
 }
 
-.pokemon-cry-btn {
+.pokemon-cry-btn:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }

@@ -79,7 +79,7 @@ async function fetchMorePokemon() {
 }
 
 function playPokemonCry(index) {
-    const pokemonCries = new Audio(caughtPokemon[index].cries.legacy);
+    const pokemonCries = new Audio(caughtPokemon[index].cries.latest);
     pokemonCries.volume = 0.1;
     pokemonCries.play();
 }
